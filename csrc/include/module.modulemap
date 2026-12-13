@@ -1,0 +1,4 @@
+module CImGuizmo [system] {
+    header "cimguizmo.h"
+    export *
+}

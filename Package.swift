@@ -2,7 +2,21 @@
 import PackageDescription
 
 // BEGIN BINARIES (written by the shared-actions manifest writer; empty on main, filled at release tags)
+#if os(macOS)
+let binaries: [Target] = [
+    .binaryTarget(name: "CImGuizmo_Apple", url: "https://github.com/fireblade-engine/swift-imguizmo/releases/download/1.92.900/CImGuizmo_Apple.artifactbundle.zip", checksum: "a4abbce6cf2d12202e3d527aa2cfe240ba74277f0c602fb7323f1630b47d5af0"),
+]
+#elseif os(Linux)
+let binaries: [Target] = [
+    .binaryTarget(name: "CImGuizmo_Linux", url: "https://github.com/fireblade-engine/swift-imguizmo/releases/download/1.92.900/CImGuizmo_Linux.artifactbundle.zip", checksum: "04944fe60631f4144ff5d8c3396b48d5a0b3084c70799afb355694d81abc0255"),
+]
+#elseif os(Windows)
+let binaries: [Target] = [
+    .binaryTarget(name: "CImGuizmo_Windows", url: "https://github.com/fireblade-engine/swift-imguizmo/releases/download/1.92.900/CImGuizmo_Windows.artifactbundle.zip", checksum: "979f607917fe96ce31f61c3dd6b7e58f2d2b9b22c045e9cf16bcd93bd078fb22"),
+]
+#else
 let binaries: [Target] = []
+#endif
 // END BINARIES
 
 // ImGuizmo is C++ and draws through Dear ImGui (swift-imgui; Scripts/build.env reads this pin).

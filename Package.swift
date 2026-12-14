@@ -5,6 +5,10 @@ import PackageDescription
 let binaries: [Target] = []
 // END BINARIES
 
+// BEGIN PLATFORMS (written by the shared-actions manifest writer from its platforms.json; empty on main)
+let platforms: [SupportedPlatform] = []
+// END PLATFORMS
+
 // ImGuizmo is C++ and draws through Dear ImGui (swift-imgui; Scripts/build.env reads this pin).
 let cxxRuntime: [LinkerSetting] = [
     .linkedLibrary("c++", .when(platforms: [.macOS, .iOS, .tvOS, .visionOS])),
@@ -13,7 +17,7 @@ let cxxRuntime: [LinkerSetting] = [
 
 let package = Package(
     name: "swift-imguizmo",
-    platforms: [.macOS(.v15), .iOS(.v18), .tvOS(.v26), .visionOS(.v26)],
+    platforms: platforms,
     products: [.library(name: "ImGuizmo", targets: ["ImGuizmo"])],
     dependencies: [
         .package(url: "https://github.com/fireblade-engine/swift-imgui.git", exact: "1.92.900")

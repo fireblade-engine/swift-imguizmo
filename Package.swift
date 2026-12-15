@@ -20,7 +20,7 @@ let package = Package(
     platforms: platforms,
     products: [.library(name: "ImGuizmo", targets: ["ImGuizmo"])],
     dependencies: [
-        .package(url: "https://github.com/fireblade-engine/swift-imgui.git", exact: "1.92.900")
+        .package(url: "https://github.com/fireblade-engine/swift-imgui.git", exact: "1.92.902")
     ],
     targets: binaries + [
         .target(

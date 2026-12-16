@@ -20,7 +20,7 @@ let package = Package(
     platforms: platforms.isEmpty ? nil : platforms, // SwiftPM rejects an empty list
     products: [.library(name: "ImGuizmo", targets: ["ImGuizmo"])],
     dependencies: [
-        .package(url: "https://github.com/fireblade-engine/swift-imgui.git", exact: "1.92.902")
+        .package(url: "https://github.com/fireblade-engine/swift-imgui.git", exact: "1.92.903")
     ],
     targets: binaries + [
         .target(
